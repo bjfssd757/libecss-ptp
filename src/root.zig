@@ -111,3 +111,38 @@ test "Read without EOP test" {
 
     try testing.expectError(error.EOPNotFound, Packet.read(&reader));
 }
+
+test "Write test" {
+    var buf: [64]u8 = undefined;
+    var writter = std.Io.Writer.fixed(&buf);
+
+    const packet = Packet{
+        .target_addresses = &.{ 0x01, 0x05, 0x06 },
+        .header = .{
+            .target_logical_addr = 0x20,
+            .id = 0x01,
+            .application = 0x02,
+        },
+        .payload = "hello",
+        .eop = Packet.Character.EOP(1),
+    };
+
+    try packet.write(&writter);
+    const raw = writter.buffered();
+    try testing.expectEqual(@as(u8, 0x01), raw[0]);
+    try testing.expectEqual(@as(u8, 0x05), raw[1]);
+    try testing.expectEqual(@as(u8, 0x06), raw[2]);
+
+    try testing.expectEqual(@as(u8, 0x20), raw[3]);
+    try testing.expectEqual(@as(u8, 0x01), raw[4]);
+    try testing.expectEqual(@as(u8, 0x00), raw[5]);
+    try testing.expectEqual(@as(u8, 0x02), raw[6]);
+
+    try testing.expectEqual('h', raw[7]);
+    try testing.expectEqual('e', raw[8]);
+    try testing.expectEqual('l', raw[9]);
+    try testing.expectEqual('l', raw[10]);
+    try testing.expectEqual('o', raw[11]);
+
+    try testing.expectEqual(0b1011, raw[12]);
+}
