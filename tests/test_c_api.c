@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <string.h>
-#include "../include/ecss_ptp.h"
+#include "ecss_ptp.h"
 
 int main(void) {
     const uint8_t addrs[] = {0x01, 0x05, 0x06};
