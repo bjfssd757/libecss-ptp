@@ -1,7 +1,7 @@
 .{
-    .name = .libecss_ptp,
+    .name = .ecss_ptp,
     .version = "0.0.1",
     .minimum_zig_version = "0.17.1",
     .paths = .{ "build.zig", "build.zig.zon", "src" },
-    .fingerprint = 0xa3769436f4f3db32,
+    .fingerprint = 0xa87a78d4025c8e09,
 }
